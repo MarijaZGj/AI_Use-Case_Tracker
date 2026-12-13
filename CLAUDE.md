@@ -14,7 +14,7 @@ Supabase for auth and database, Netlify for hosting. Free tiers only.
 ## Commands
 - `npm install`: install dependencies
 - `npm run dev`: run locally (needs `.env`, see `.env.example`)
-- `npm test`: run the tests
+- `npm test`: run the tests, including live database tests when the `RLS_TEST_*` logins are in `.env`
 - `npm run build`: production build into `dist/`
 
 ## Folder structure
