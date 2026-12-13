@@ -122,6 +122,17 @@ describe('log in and out', () => {
 })
 
 describe('sign up', () => {
+  test('the eye button shows and hides the password', async () => {
+    open('/signup')
+    await heading('Sign up')
+    const field = screen.getByLabelText('Password')
+    expect(field).toHaveAttribute('type', 'password')
+    await userEvent.click(screen.getByRole('button', { name: 'Show password' }))
+    expect(field).toHaveAttribute('type', 'text')
+    await userEvent.click(screen.getByRole('button', { name: 'Hide password' }))
+    expect(field).toHaveAttribute('type', 'password')
+  })
+
   test('missing or invalid values are not sent', async () => {
     open('/signup')
     await heading('Sign up')
