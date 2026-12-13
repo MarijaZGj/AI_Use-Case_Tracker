@@ -14,7 +14,7 @@ Supabase for auth and database, Netlify for hosting. Free tiers only.
 ## Commands
 - `npm install`: install dependencies
 - `npm run dev`: run locally (needs `.env`, see `.env.example`)
-- `npm test`: run the tests
+- `npm test`: run the tests, including live database tests when the `RLS_TEST_*` logins are in `.env`
 - `npm run build`: production build into `dist/`
 
 ## Folder structure
@@ -59,6 +59,8 @@ Three tables in Supabase. Columns may be added, but these names and types must b
 | `manager_comment` | text | Optional, written by the manager |
 | `created_at` | timestamptz | Default `now()` |
 | `updated_at` | timestamptz | Updated on every change |
+| `approved_at` | timestamptz | Added column. Set when `status` first becomes `In use`; never cleared |
+| `delete_requested_at` | timestamptz | Added column. Set while an employee's deletion request is waiting |
 
 ### Implementation choices (not in the course PDF)
 - `id` in `departments` and `use_cases` defaults to `gen_random_uuid()`.
@@ -66,7 +68,7 @@ Three tables in Supabase. Columns may be added, but these names and types must b
 - Department names are unique and not empty. `title` and `problem` cannot be blank.
 - Sign-up does not ask for a department, so `profiles.department_id` may be empty.
 - A new use case from an employee is forced to `Idea` with no manager comment.
-- On other people's rows, managers can change only `status` and `manager_comment`.
+- On other people's rows, managers can change only `status` and `manager_comment`, decline a deletion request, or delete a row whose deletion was requested.
 - The app cannot update `profiles` at all.
 - Dashboard calculations are pure functions in `src/lib/dashboardStats.js`, so they can be tested.
 
@@ -92,12 +94,15 @@ All must work on the live link.
 - Own use cases only, newest first, showing title, AI tool, hours saved per week and status.
 - Create form: title (required), problem it solves (required, multi-line), AI tool (dropdown), department (dropdown loaded from the database), hours saved per week (number, 0 or more).
 - Edit and delete own use cases.
+- Editing the content of an `In use` use case returns it to `Testing` for re-approval.
+- A use case that was ever approved cannot be deleted directly: the employee requests deletion and a manager confirms or declines.
 - New use cases start as Idea. Status and manager comment are visible but read-only.
 
 **Manager: Review**
 - All use cases from all employees, with the author's name.
 - Filters by status and by department.
-- Change status; add or edit a short manager comment.
+- Change status; add or edit a short manager comment (500 characters at most).
+- Confirm or decline deletion requests.
 
 **Manager: Dashboard**
 - Total hours saved per week, counting only In use.
@@ -113,7 +118,7 @@ All must work on the live link.
 ## Security
 - Rules live in the database (RLS, triggers, functions), not the frontend. Hiding a button is not security.
 - RLS is on for every table.
-- Employees read, create, edit and delete only their own use cases.
+- Employees read, create, edit and delete only their own use cases. Deleting an approved one needs a manager.
 - Employees can never change `status` or `manager_comment`, even on their own rows. RLS works per row, not per column, so this needs a trigger or database function. Explain the options to the user before writing it.
 - Managers read all use cases and update `status` and `manager_comment`.
 - Users cannot change their own role. New profiles always get `employee`.

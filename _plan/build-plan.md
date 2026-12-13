@@ -16,6 +16,7 @@ The course assignment is a web app where employees log how they use AI at work a
 | Sign-up fields | Full name, email, password. No department, because logged-out visitors may not read departments |
 | Dashboard | Hours totals and hours by department count only **In use**. Tool usage and status counts include all entries |
 | Custom skill | `new-dashboard-card` |
+| Approval changes (your addition) | An edited **In use** entry goes back to **Testing**. Deleting a once-approved entry needs manager confirmation. Database in Phase 1, employee screens in Phase 3, manager screens in Phase 4 |
 | Stretch goals | Optional last phase (7), only if there is time. They don't affect the grade |
 
 ## Design direction
