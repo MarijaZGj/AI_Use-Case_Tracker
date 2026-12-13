@@ -16,7 +16,7 @@ The course assignment is a web app where employees log how they use AI at work a
 | Sign-up fields | Full name, email, password. No department, because logged-out visitors may not read departments |
 | Dashboard | Hours totals and hours by department count only **In use**. Tool usage and status counts include all entries |
 | Custom skill | `new-dashboard-card` |
-| Stretch goals | Left out (they don't affect the grade) |
+| Stretch goals | Optional last phase (7), only if there is time. They don't affect the grade |
 
 ## Design direction
 Inspired by your screenshots: warm, rounded, colourful and calm. The app gets its own name ("AI Use-Case Tracker"), logo, wording and layouts. No Taskly branding, text or photos.
@@ -111,6 +111,24 @@ My use cases: newest first (title, tool, hours, status), create, edit, delete wi
 - `supabase/seed.sql`: at least 10 use cases across at least 3 departments, several of them **In use**. **[You]** run it in the SQL editor.
 - Footer link to the GitHub repository on every page, including login.
 - Update `CLAUDE.md` and add a short `README.md`.
+
+### Phase 7 (optional): stretch goals
+Start only if there is time and all 11 checks below already pass on the live site. Each goal is its own spec cycle and pull request, so it can be left unmerged if it isn't ready.
+
+**7a. `/spec auto categorization`**
+- New migration: `category` column on `use_cases` (Writing, Analysis, Customer support, Coding, Research, Automation, Other).
+- Edge Function `supabase/functions/categorize-use-case/` receives title and problem, calls an LLM API (Claude or OpenAI) and returns one category.
+- Called after a use case is created; the result is saved in `category`. Creating still works if the call fails.
+- **[You]** Get an LLM API key. API calls are usually billed separately from a chat subscription, so this part may not be free. Store it with `supabase secrets set`, never in the frontend or repo.
+- Deploy with `supabase functions deploy` (CLI run through `npx`).
+- Dashboard shows the number of use cases per category (use the `new-dashboard-card` skill).
+
+**7b. `/spec screenshot attachment`**
+- Employees attach one image to a use case.
+- Private Supabase Storage bucket, with policies so only the author and managers can view it.
+- New migration for the image path column and the storage policies.
+
+After merging either one, run the 11 checks again.
 
 ## Files to be created
 - `CLAUDE.md`, `.claude/skills/new-dashboard-card/SKILL.md`
