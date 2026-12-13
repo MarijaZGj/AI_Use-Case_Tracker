@@ -92,7 +92,7 @@ The full guide is saved as `_plan/design.md`, and `CLAUDE.md` tells every featur
 - `tests/rls.test.js` signs in as two real test employees and checks that reading the other's use case and changing one's own status both fail.
 
 ### Phase 2: `/spec auth`
-Sign-up, login, logout, protected routes, manager-only routes, shared layout and navigation, and the reusable design pieces (button, card, input, status pill). Merge and confirm the live site right away, including a page refresh.
+Includes the demo manager login on the login page and the GitHub footer link (moved here from Phases 4 and 6). Sign-up, login, logout, protected routes, manager-only routes, shared layout and navigation, and the reusable design pieces (button, card, input, status pill). Merge and confirm the live site right away, including a page refresh.
 
 ### Phase 3: `/spec use case form`
 My use cases: newest first (title, tool, hours, status), create, edit, delete with confirmation, department dropdown from the database, read-only status and manager comment.
