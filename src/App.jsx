@@ -1,14 +1,32 @@
-// Placeholder until the auth feature is built.
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { AuthProvider } from './auth/AuthProvider.jsx'
+import { GuestOnly, RequireAuth, RequireManager } from './auth/guards.jsx'
+import Layout from './components/Layout.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import Login from './pages/Login.jsx'
+import MyUseCases from './pages/MyUseCases.jsx'
+import Review from './pages/Review.jsx'
+import Signup from './pages/Signup.jsx'
+
 export default function App() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center gap-6 px-6 text-center">
-      <span className="-rotate-3 rounded-full bg-yellow px-4 py-1 text-sm">Coming soon</span>
-      <h1 className="max-w-2xl text-4xl font-bold sm:text-5xl">
-        See how much time{' '}
-        <em className="rounded-full border-2 border-ink px-4 font-accent font-normal">AI saves</em>{' '}
-        your team
-      </h1>
-      <p className="text-ink/70">AI Use-Case Tracker</p>
-    </main>
+    <AuthProvider>
+      <Routes>
+        <Route element={<GuestOnly />}>
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+        </Route>
+        <Route element={<RequireAuth />}>
+          <Route element={<Layout />}>
+            <Route path="/my-use-cases" element={<MyUseCases />} />
+            <Route element={<RequireManager />}>
+              <Route path="/review" element={<Review />} />
+              <Route path="/dashboard" element={<Dashboard />} />
+            </Route>
+          </Route>
+        </Route>
+        <Route path="*" element={<Navigate to="/my-use-cases" replace />} />
+      </Routes>
+    </AuthProvider>
   )
 }
