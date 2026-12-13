@@ -1,0 +1,29 @@
+@import 'tailwindcss';
+
+/* Design tokens. See _plan/design.md */
+@theme {
+  --color-page: #f8f5f2;
+  --color-ink: #130b0c;
+  --color-purple: #9886fe;
+  --color-yellow: #ffd970;
+  --color-lime: #c9ff85;
+  --color-pink: #d987ff;
+  --color-cyan: #7de2ff;
+
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-heading: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+  --font-label: 'DM Mono', ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading;
+  }
+}

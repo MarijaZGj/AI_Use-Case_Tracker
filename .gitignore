@@ -1,0 +1,16 @@
+node_modules/
+dist/
+coverage/
+
+# Secrets: only .env.example is committed
+.env
+.env.*
+!.env.example
+
+.claude/settings.local.json
+
+# Course material, not part of the app
+AI_Use-Case_Tracker_Project_Spec_*.pdf
+
+.DS_Store
+*.log
