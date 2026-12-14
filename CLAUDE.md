@@ -6,6 +6,7 @@ Course project, graded pass/fail on the live Netlify URL.
 - Plan: `_plan/build-plan.md`
 - Design guide: `_plan/design.md` (follow it for all UI)
 - Feature specs: `_specs/`
+- Setup and usage for readers: `README.md`
 
 ## Stack
 Vite, React (JavaScript), Tailwind 4, React Router, supabase-js. Vitest and Testing Library.
@@ -21,9 +22,9 @@ Supabase for auth and database, Netlify for hosting. Free tiers only.
 - `src/pages/`: one file per route
 - `src/components/`: reusable UI
 - `src/auth/`: session provider and route guards
-- `src/lib/`: Supabase client and pure functions
+- `src/lib/`: Supabase client, database calls and pure functions
 - `supabase/migrations/`: schema, triggers and RLS policies
-- `supabase/seed.sql`: sample data
+- `supabase/seed.sql`: sample data, exported from the app; safe to run twice
 - `tests/`: all tests
 - `public/`: static files, including `_redirects`
 
@@ -163,7 +164,8 @@ Only if there is time, and only after every check above passes. See Phase 7 in `
 ## Custom skill (required by the course)
 - At least one skill in `.claude/skills/<skill-name>/SKILL.md`, for a task repeated in this project.
 - Ours is `new-dashboard-card`: add a calculation function, its test and a dashboard card.
-- Write it before the dashboard feature, use it at least once, and commit it.
+- Written before the dashboard feature and used for its four cards.
+- There is also a `dev` skill that starts the local server.
 
 ## Hosting and settings
 - Netlify is connected to the GitHub repository, so every merge into `main` deploys automatically.
