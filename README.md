@@ -13,6 +13,7 @@ The login page shows the demo manager's account. New sign-ups are employees.
 | Employee | Sign up, log in, and create, see, edit and delete their own use cases |
 | Manager | Everything an employee can, plus review all use cases, filter them, change status, comment, and see the dashboard |
 
+- An employee can attach one screenshot to a use case. It is stored privately: only the author and managers can view it.
 - A new use case starts as `Idea`. Only a manager changes the status.
 - Once an entry has been `Testing` or `In use`, deleting it needs a manager's confirmation.
 - Editing an `In use` entry sends it back to `Testing`.
