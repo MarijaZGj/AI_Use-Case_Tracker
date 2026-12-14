@@ -59,7 +59,7 @@ Three tables in Supabase. Columns may be added, but these names and types must b
 | `manager_comment` | text | Optional, written by the manager |
 | `created_at` | timestamptz | Default `now()` |
 | `updated_at` | timestamptz | Updated on every change |
-| `approved_at` | timestamptz | Added column. Set when `status` first becomes `In use`; never cleared |
+| `approved_at` | timestamptz | Added column. Set when `status` first becomes `Testing` or `In use`; never cleared |
 | `delete_requested_at` | timestamptz | Added column. Set while an employee's deletion request is waiting |
 
 ### Implementation choices (not in the course PDF)
@@ -96,7 +96,7 @@ All must work on the live link.
 - The form limits the title to 200 characters, the problem to 2500 and hours to 168.
 - Edit and delete own use cases.
 - Editing the content of an `In use` use case returns it to `Testing` for re-approval.
-- A use case that was ever approved cannot be deleted directly: the employee requests deletion and a manager confirms or declines.
+- A use case that was ever `Testing` or `In use` cannot be deleted directly: the employee requests deletion and a manager confirms or declines.
 - New use cases start as Idea. Status and manager comment are visible but read-only.
 
 **Manager: Review**
@@ -119,7 +119,7 @@ All must work on the live link.
 ## Security
 - Rules live in the database (RLS, triggers, functions), not the frontend. Hiding a button is not security.
 - RLS is on for every table.
-- Employees read, create, edit and delete only their own use cases. Deleting an approved one needs a manager.
+- Employees read, create, edit and delete only their own use cases. Deleting one that was ever `Testing` or `In use` needs a manager.
 - Employees can never change `status` or `manager_comment`, even on their own rows. RLS works per row, not per column, so this needs a trigger or database function. Explain the options to the user before writing it.
 - Managers read all use cases and update `status` and `manager_comment`.
 - Users cannot change their own role. New profiles always get `employee`.

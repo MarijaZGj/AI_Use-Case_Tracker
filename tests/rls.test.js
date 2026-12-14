@@ -190,6 +190,17 @@ describe.skipIf(missing.length > 0)('database security rules', { timeout: 30_000
     expect(changed.data[0].approved_at).not.toBeNull()
   })
 
+  test('a Testing entry is edited and deleted like an approved one', async () => {
+    const row = await create(a)
+    await update(manager, row.id, { status: 'Testing' })
+    const changed = await update(a, row.id, { hours_saved_per_week: 5 })
+    expect(changed.data[0].status).toBe('Testing')
+    expect((await remove(a, row.id)).data).toHaveLength(0)
+    const asked = await update(a, row.id, { delete_requested_at: new Date().toISOString() })
+    expect(asked.data[0].delete_requested_at).not.toBeNull()
+    expect((await remove(manager, row.id)).data).toHaveLength(1)
+  })
+
   test('deleting an approved entry needs the manager', async () => {
     const row = await create(a)
     await update(manager, row.id, { status: 'In use' })
