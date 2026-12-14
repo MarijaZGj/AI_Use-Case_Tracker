@@ -8,7 +8,7 @@ export default function ToolRankingCard({ tools }) {
   return (
     <Card>
       <h2 className="text-xl font-bold">Most used AI tools</h2>
-      <p className="font-label text-xs text-ink/60 uppercase">All use cases · hours from In use only</p>
+      <p className="font-label text-xs text-ink/60 uppercase">All use cases · hours saved per week from In use only</p>
       {tools.length === 0 ? (
         <p className="mt-6 text-ink/70">Nothing to show yet.</p>
       ) : (
