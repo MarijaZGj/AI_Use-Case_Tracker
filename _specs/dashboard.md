@@ -44,9 +44,9 @@ Build the manager Dashboard, which shows how many hours per week AI saves the co
 - Automated tests pass and the production build succeeds.
 
 ## Open Questions
-- Should departments with no hours saved be listed? Suggested: no, only departments with at least one `In use` entry.
-- Should tools that nobody uses be listed? Suggested: no, only tools with at least one use case.
-- Should entries with a waiting deletion request still be counted? Suggested: yes, until a manager confirms the deletion.
+- Should departments with no hours saved be listed? Yes, they should show 'O hours saved'.
+- Should tools that nobody uses be listed? No, only tools with at least one use case.
+- Should entries with a waiting deletion request still be counted? Yes, until a manager confirms the deletion.
 
 ## Testing Guidelines
 Create a test file(s) in the ./tests folder for the new feature and create meaningful tests for the following cases, without going too heavy:
