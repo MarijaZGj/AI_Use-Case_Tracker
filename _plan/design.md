@@ -27,7 +27,7 @@ Defined as Tailwind tokens in `src/index.css`. Use the token names, not hex valu
 ## Shapes
 - Cards and panels: `rounded-2xl` or larger. Beige panel (`bg-page`) with white inner cards.
 - Buttons and tabs: pill shaped. Primary is `bg-ink text-white`, secondary is white with a hairline border.
-- Page titles may carry a slightly tilted sticker label.
+- Page titles may carry a sticker label, kept level (not tilted).
 - Icon tiles: solid colour, rounded square.
 - Hairline borders instead of heavy shadows.
 
