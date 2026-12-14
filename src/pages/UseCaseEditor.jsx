@@ -110,6 +110,12 @@ function Editor({ id }) {
               <strong>Testing</strong> until a manager approves it again.
             </p>
           )}
+          {status === 'Testing' && profile.role !== 'manager' && (
+            <p className="mb-5 rounded-2xl bg-yellow px-4 py-3 text-sm">
+              This use case is in <strong>Testing</strong>. Your changes stay in Testing for a manager to
+              approve.
+            </p>
+          )}
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <TextInput label="Title" {...bind('title')} />
             <TextArea label="Problem it solves" {...bind('problem')} />
