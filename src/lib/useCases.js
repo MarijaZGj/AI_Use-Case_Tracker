@@ -1,4 +1,4 @@
-// Every database call for a user's own use cases. The security rules are in the database.
+// Every database call for use cases. The security rules are in the database.
 import { supabase } from './supabase.js'
 
 const COLUMNS = '*, departments(name)'
@@ -24,6 +24,16 @@ export async function listMyUseCases(userId) {
   )
 }
 
+// For the Review page: the database returns other people's rows only to a manager.
+export async function listAllUseCases() {
+  return unwrap(
+    await supabase
+      .from('use_cases')
+      .select(`${COLUMNS}, profiles(full_name)`)
+      .order('created_at', { ascending: false }),
+  )
+}
+
 export async function getMyUseCase(id, userId) {
   return unwrap(
     await supabase.from('use_cases').select(COLUMNS).eq('id', id).eq('user_id', userId).maybeSingle(),
@@ -44,6 +54,13 @@ export async function updateUseCase(id, record) {
 
 export async function deleteUseCase(id) {
   mustChange(await supabase.from('use_cases').delete().eq('id', id).select())
+}
+
+// Deletes only while the request is still waiting, not one the author has withdrawn.
+export async function confirmDeletion(id) {
+  mustChange(
+    await supabase.from('use_cases').delete().eq('id', id).not('delete_requested_at', 'is', null).select(),
+  )
 }
 
 export async function setDeletionRequest(id, requested) {

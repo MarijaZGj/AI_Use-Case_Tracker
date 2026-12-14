@@ -5,7 +5,7 @@ export default function SelectInput({ label, error, placeholder, options, ...pro
     <Field label={label} error={error}>
       {(control) => (
         <select {...control} {...props} className={controlClass}>
-          <option value="">{placeholder}</option>
+          {placeholder && <option value="">{placeholder}</option>}
           {options.map((option) => (
             <option key={option.value} value={option.value}>
               {option.label}
