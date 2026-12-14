@@ -7,6 +7,7 @@ import Login from './pages/Login.jsx'
 import MyUseCases from './pages/MyUseCases.jsx'
 import Review from './pages/Review.jsx'
 import Signup from './pages/Signup.jsx'
+import UseCaseEditor from './pages/UseCaseEditor.jsx'
 
 export default function App() {
   return (
@@ -19,6 +20,8 @@ export default function App() {
         <Route element={<RequireAuth />}>
           <Route element={<Layout />}>
             <Route path="/my-use-cases" element={<MyUseCases />} />
+            <Route path="/my-use-cases/new" element={<UseCaseEditor />} />
+            <Route path="/my-use-cases/:id/edit" element={<UseCaseEditor />} />
             <Route element={<RequireManager />}>
               <Route path="/review" element={<Review />} />
               <Route path="/dashboard" element={<Dashboard />} />

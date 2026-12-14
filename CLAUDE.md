@@ -93,6 +93,7 @@ All must work on the live link.
 **Employee: My use cases**
 - Own use cases only, newest first, showing title, AI tool, hours saved per week and status.
 - Create form: title (required), problem it solves (required, multi-line), AI tool (dropdown), department (dropdown loaded from the database), hours saved per week (number, 0 or more).
+- The form limits the title to 200 characters, the problem to 2500 and hours to 168.
 - Edit and delete own use cases.
 - Editing the content of an `In use` use case returns it to `Testing` for re-approval.
 - A use case that was ever approved cannot be deleted directly: the employee requests deletion and a manager confirms or declines.
