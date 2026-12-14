@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { COMMENT_LIMIT, STATUSES, reviewChanges } from '../lib/review.js'
 import Button from './Button.jsx'
 import Card from './Card.jsx'
+import Screenshot from './Screenshot.jsx'
 import SelectInput from './SelectInput.jsx'
 import StatusPill from './StatusPill.jsx'
 import TextArea from './TextArea.jsx'
@@ -63,6 +64,7 @@ export default function ReviewCard({ useCase, busy, onSave, onConfirmDeletion, o
         {useCase.departments?.name}
       </p>
 
+      {useCase.image_path && <Screenshot path={useCase.image_path} alt={`Screenshot for ${useCase.title}`} />}
       {requested && (
         <div className="flex flex-wrap items-center gap-2 rounded-2xl bg-pink/40 p-4">
           <p className="w-full text-sm font-semibold">

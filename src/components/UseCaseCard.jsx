@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Button from './Button.jsx'
 import Card from './Card.jsx'
+import Screenshot from './Screenshot.jsx'
 import StatusPill from './StatusPill.jsx'
 
 export default function UseCaseCard({ useCase, isManager, busy, onDelete, onRequest, onWithdraw }) {
@@ -30,6 +31,7 @@ export default function UseCaseCard({ useCase, isManager, busy, onDelete, onRequ
         {' · '}
         {useCase.departments?.name}
       </p>
+      {useCase.image_path && <Screenshot path={useCase.image_path} alt={`Screenshot for ${useCase.title}`} />}
       {useCase.manager_comment && (
         <p className="self-start rounded-2xl rounded-bl-sm bg-yellow px-4 py-2 text-sm break-words">
           <span className="font-semibold">Manager: </span>

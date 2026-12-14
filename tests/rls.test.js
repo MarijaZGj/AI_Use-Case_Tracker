@@ -72,9 +72,11 @@ describe.skipIf(missing.length > 0)('database security rules', { timeout: 30_000
     for (const row of data ?? []) {
       const author = [a, b, manager].find((user) => user.id === row.user_id)
       if (!author) continue
-      if ((await remove(author, row.id)).data?.length) continue
-      await update(author, row.id, { delete_requested_at: new Date().toISOString() })
-      await remove(manager, row.id)
+      if (!(await remove(author, row.id)).data?.length) {
+        await update(author, row.id, { delete_requested_at: new Date().toISOString() })
+        await remove(manager, row.id)
+      }
+      if (row.image_path) await author.db.storage.from('screenshots').remove([row.image_path])
     }
   }
 
@@ -213,5 +215,38 @@ describe.skipIf(missing.length > 0)('database security rules', { timeout: 30_000
 
     await request()
     expect((await remove(manager, row.id)).data).toHaveLength(1)
+  })
+
+  test('a screenshot is private and cannot be changed behind an approved entry', async () => {
+    const files = (user) => user.db.storage.from('screenshots')
+    const png = new Blob([Uint8Array.from([137, 80, 78, 71, 13, 10, 26, 10])], { type: 'image/png' })
+    const row = await create(a)
+    const path = `${a.id}/${row.id}/${crypto.randomUUID()}.png`
+    const options = { contentType: 'image/png' }
+
+    expect((await files(b).upload(path, png, options)).error).not.toBeNull()
+    expect((await files(a).upload(path, png, options)).error).toBeNull()
+    expect((await update(a, row.id, { image_path: path })).data).toHaveLength(1)
+
+    expect((await files(a).download(path)).error).toBeNull()
+    expect((await files(manager).download(path)).error).toBeNull()
+    expect((await files(b).download(path)).error).not.toBeNull()
+    expect((await files({ db: client() }).download(path)).error).not.toBeNull()
+    const open = `${env.VITE_SUPABASE_URL}/storage/v1/object/public/screenshots/${path}`
+    expect((await fetch(open)).ok).toBe(false)
+
+    // An entry cannot point to someone else's file.
+    const other = await create(b)
+    expect((await update(b, other.id, { image_path: path })).error).not.toBeNull()
+
+    await update(manager, row.id, { status: 'In use' })
+    expect((await update(manager, row.id, { image_path: null })).error).not.toBeNull()
+    for (const user of [a, b, manager]) await files(user).remove([path])
+    expect((await files(a).upload(path, png, { ...options, upsert: true })).error).not.toBeNull()
+    expect((await files(a).download(path)).error).toBeNull()
+
+    const changed = await update(a, row.id, { image_path: null })
+    expect(changed.data[0].status).toBe('Testing')
+    expect((await files(a).remove([path])).data).toHaveLength(1)
   })
 })

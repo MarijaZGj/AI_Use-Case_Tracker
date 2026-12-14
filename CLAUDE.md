@@ -62,6 +62,7 @@ Three tables in Supabase. Columns may be added, but these names and types must b
 | `updated_at` | timestamptz | Updated on every change |
 | `approved_at` | timestamptz | Added column. Set when `status` first becomes `Testing` or `In use`; never cleared |
 | `delete_requested_at` | timestamptz | Added column. Set while an employee's deletion request is waiting |
+| `image_path` | text | Added column. Optional screenshot: `author-id/use-case-id/random-name` |
 
 ### Implementation choices (not in the course PDF)
 - `id` in `departments` and `use_cases` defaults to `gen_random_uuid()`.
@@ -127,6 +128,8 @@ All must work on the live link.
 - All logged-in users can read departments.
 - Only the anon (publishable) key goes in the frontend. The service_role key never goes in code, the repo or Netlify.
 - Never commit `.env`.
+- Screenshots are in the private `screenshots` bucket (PNG, JPEG or WebP, 2 MB at most). The author and managers view them; only the author uploads; a file a use case points to cannot be deleted or overwritten.
+- Changing the screenshot counts as editing the content.
 - Test every rule. As an employee, reading another employee's use case and changing your own status must both fail.
 
 ## Database changes
@@ -150,7 +153,7 @@ Submit the live Netlify URL. Graded 1 if the app works, 0 if not. Check in a pri
 ## Stretch goals (optional, last)
 Only if there is time, and only after every check above passes. See Phase 7 in `_plan/build-plan.md`.
 1. Auto-categorization with a Supabase Edge Function.
-2. One screenshot attachment per use case.
+2. One screenshot attachment per use case. (Built.)
 
 ## Workflow
 - Every feature starts with `/spec`, which creates `claude/feature/<slug>` and `_specs/<slug>.md`.
