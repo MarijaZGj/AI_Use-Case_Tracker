@@ -60,7 +60,7 @@ export default function UseCaseCard({ useCase, isManager, busy, onDelete, onRequ
             </Link>
             {requested ? (
               <Button variant="secondary" onClick={() => onWithdraw(useCase.id)} disabled={busy}>
-                Withdraw request
+                Withdraw deletion request
               </Button>
             ) : (
               <Button variant="secondary" onClick={() => setConfirming(true)} disabled={busy}>

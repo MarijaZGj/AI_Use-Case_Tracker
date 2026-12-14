@@ -112,7 +112,7 @@ describe('list', () => {
     await click('Request deletion')
     await click('Yes, request')
     expect(await screen.findByText('Deletion requested')).toBeInTheDocument()
-    await click('Withdraw request')
+    await click('Withdraw deletion request')
     expect(await screen.findByRole('button', { name: 'Request deletion' })).toBeInTheDocument()
     expect(writes().map((query) => query.action)).toEqual(['update', 'update'])
   })
