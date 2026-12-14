@@ -10,7 +10,7 @@ Course project, graded pass/fail on the live Netlify URL.
 
 ## Stack
 Vite, React (JavaScript), Tailwind 4, React Router, supabase-js. Vitest and Testing Library.
-Supabase for auth and database, Netlify for hosting. Free tiers only.
+Supabase for auth, database and file storage, Netlify for hosting. Free tiers only.
 
 ## Commands
 - `npm install`: install dependencies
@@ -23,7 +23,7 @@ Supabase for auth and database, Netlify for hosting. Free tiers only.
 - `src/components/`: reusable UI
 - `src/auth/`: session provider and route guards
 - `src/lib/`: Supabase client, database calls and pure functions
-- `supabase/migrations/`: schema, triggers and RLS policies
+- `supabase/migrations/`: schema, triggers, RLS policies and the storage bucket
 - `supabase/seed.sql`: sample data, exported from the app; safe to run twice
 - `tests/`: all tests
 - `public/`: static files, including `_redirects`
@@ -97,6 +97,7 @@ All must work on the live link.
 - Create form: title (required), problem it solves (required, multi-line), AI tool (dropdown), department (dropdown loaded from the database), hours saved per week (number, 0 or more).
 - The form limits the title to 200 characters, the problem to 2500 and hours to 168.
 - Edit and delete own use cases.
+- Attach, replace or remove one screenshot (optional). The author sees it in My use cases, a manager in Review.
 - Editing the content of an `In use` use case returns it to `Testing` for re-approval.
 - A use case that was ever `Testing` or `In use` cannot be deleted directly: the employee requests deletion and a manager confirms or declines.
 - New use cases start as Idea. Status and manager comment are visible but read-only.

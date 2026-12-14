@@ -22,7 +22,7 @@ These rules are enforced in the database (Row Level Security and triggers), not 
 
 ## Built with
 
-React, Vite, Tailwind CSS, React Router, Supabase (Auth and Postgres), Netlify. Tests use Vitest and Testing Library.
+React, Vite, Tailwind CSS, React Router, Supabase (Auth, Postgres and Storage), Netlify. Tests use Vitest and Testing Library.
 
 ## Run it locally
 
