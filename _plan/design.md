@@ -36,9 +36,9 @@ Defined as Tailwind tokens in `src/index.css`. Use the token names, not hex valu
 |---|---|
 | Navigation | Floating white rounded bar, purple pill on the current page, dark log-out button |
 | Login, sign-up | Big headline with a circled italic word beside a white form card. Demo manager login in a yellow box |
-| My use cases | Greeting with date, "New use case" pill with a dark plus circle, cards with tool tag, hours and status pill |
-| Create / edit form | White card inside a beige panel, rounded inputs, dark submit button |
-| Manager review | Pill filters for status and department, cards with an author-initial circle, manager comment as a chat bubble |
+| My use cases | Greeting with date, "New use case" pill with a dark plus circle, cards with tool tag, hours, status pill and optional screenshot thumbnail |
+| Create / edit form | White card inside a beige panel, rounded inputs, image picker with preview, dark submit button |
+| Manager review | Dropdown filters for status and department and a deletion-requests checkbox, cards with the author name, status dropdown and comment box |
 | Dashboard | Dark card with total hours in large lime figures, half-ring for status counts, rounded lime bars by department, tool ranking with cyan bars |
 | Footer | Dark, GitHub link, large purple app name |
 
